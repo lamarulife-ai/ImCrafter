@@ -1,9 +1,10 @@
 # Privacy Policy for ImCrafter
 
-**Effective Date**: 29 April 2026
+**Effective Date**: 30 April 2026
+**App Version**: 1.0.1 (Build 2)
 **App Name**: ImCrafter
 **Application ID**: `com.app.imcrafter`
-**Developer Contact**: Sudhir Sid
+**Developer Name**: Sudhir Sid
 **Developer Contact**: lamarulife@gmail.com
 
 ---
@@ -54,15 +55,16 @@ ImCrafter requests the minimum permissions necessary. Each is requested at the p
 | Android permission | Why we need it | Where it's used | Granted at |
 |---|---|---|---|
 | `CAMERA` | Capture document scans through Google's ML Kit Document Scanner | Scanner feature | First-run setup or first scan attempt |
-| `READ_MEDIA_IMAGES` (Android 13+) | Pick existing photos from your gallery | Editor, OCR, Resize, Vault, PDF Maker | First-run setup or first picker open |
-| `READ_EXTERNAL_STORAGE` (Android 12 and earlier) | Pick existing photos and PDFs | Same as above | Same as above |
-| `WRITE_EXTERNAL_STORAGE` (Android 9 and earlier) | Save output to `Download/ImCrafter/...` | All save operations | Same as above |
+| `WRITE_EXTERNAL_STORAGE` (Android 9 and earlier only — `maxSdkVersion="28"`) | Save output to `Download/ImCrafter/...` | All save operations | Implicitly at install on those API levels |
 | `USE_BIOMETRIC` / `USE_FINGERPRINT` (transitively, via `androidx.biometric`) | Unlock the app via fingerprint, face, or device PIN | Auth gate at launch | First app launch |
+
+**Notably absent**: `READ_MEDIA_IMAGES`, `READ_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`. ImCrafter routes every gallery / file-picker interaction through the **Android Photo Picker / Storage Access Framework** (`ActivityResultContracts.GetContent`, `OpenDocument`, `PickVisualMedia`). Those contracts present the user with the system picker for each pick and hand back a content URI — no media-read permission required. This satisfies Play Store's 2024+ Photo and Video Permissions policy without claiming a "frequent access" exception.
 
 Notably absent permissions:
 
 - **No `INTERNET`** — we cannot reach any server.
 - **No `ACCESS_NETWORK_STATE`** — we cannot probe network status.
+- **No `READ_MEDIA_IMAGES` / `READ_EXTERNAL_STORAGE` / `MANAGE_EXTERNAL_STORAGE`** — gallery picking goes through the Android Photo Picker / SAF.
 - **No `READ_CONTACTS` / `READ_PHONE_STATE` / `ACCESS_FINE_LOCATION`** — we have no use for these.
 - **No `RECORD_AUDIO`** — the app does no audio capture.
 
